@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('pegawai', function (Blueprint $table) {
-            $table->softDeletes(); // menambah kolom deleted_at
+            $table->softDeletes(); // menambah kolom deleted_at sebagai penanda soft delete soal no 9
             });
         }
 

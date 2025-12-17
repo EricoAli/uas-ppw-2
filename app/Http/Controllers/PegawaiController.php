@@ -6,7 +6,7 @@ use App\Models\Pegawai;
 use App\Models\Pekerjaan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule; // Tambahkan ini untuk validasi unique email
+use Illuminate\Validation\Rule; //validasi unique email
 
 class PegawaiController extends Controller
 {
@@ -21,11 +21,11 @@ class PegawaiController extends Controller
         return view('pegawai.add', compact('pekerjaan'));
     }
 
-    // STORE (SIMPAN BARU)
+    // STORE (SIMPAN DATA BARU)
     public function store(Request $request) {
         $validator = Validator::make($request->all(), [
             'nama' => 'required|string',
-            'email' => 'required|email|unique:pegawai,email', // Validasi Email Unik
+            'email' => 'required|email|unique:pegawai,email', // Validasi Email 
             'gender' => 'required|in:male,female', // Validasi Gender
             'pekerjaan_id' => 'required|exists:pekerjaan,id',
         ]);
@@ -36,10 +36,10 @@ class PegawaiController extends Controller
 
         $data = new Pegawai();
         $data->nama = $request->nama;
-        $data->email = $request->email;       // GANTI Telepon jadi Email
-        $data->gender = $request->gender;     // GANTI Alamat jadi Gender
+        $data->email = $request->email;      
+        $data->gender = $request->gender; 
         $data->pekerjaan_id = $request->pekerjaan_id;
-        $data->is_active = true;              // Default aktif
+        $data->is_active = true;  
 
         if ($data->save()) {
             return redirect()->route('pegawai.index')->with('success', 'Data Pegawai berhasil ditambahkan');
@@ -54,7 +54,7 @@ class PegawaiController extends Controller
         return view('pegawai.edit', compact('data', 'pekerjaan'));
     }
 
-    // UPDATE (SIMPAN PERUBAHAN)
+    // UPDATE DATA
     public function update(Request $request) {
         $validator = Validator::make($request->all(), [
             'id' => 'required',

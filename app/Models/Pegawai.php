@@ -10,7 +10,7 @@ class Pegawai extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $table = 'pegawai'; // Sesuai migrasi
+    protected $table = 'pegawai';
     protected $guarded = ['id'];
 
     // Relasi ke Pekerjaan
