@@ -1,26 +1,24 @@
-@extends('base')
-@section('title','Pekerjaan')
-@section('menupekerjaan', 'underline decoration-4 underline-offset-7')
+@extends('layouts.base')
+
+@section('title', 'Edit Pekerjaan')
+
 @section('content')
-    <section class="p-4 bg-white rounded-lg min-h-[50vh]">
-        <h1 class="text-3xl font-bold text-[#C0392B] mb-6 text-center">Pekerjaan</h1>
-        <div class="mx-auto max-w-screen-xl">
-            <form action="{{ route('pekerjaan.update', ['id' => $data->id]) }}" method="POST" class="space-y-4">
-                @csrf
-                @method('PUT')
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Pekerjaan</label>
-                    <input type="text" name="nama" value="{{ $data->nama }}" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5" required>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
-                    <textarea name="deskripsi" rows="4" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5" autocomplete="off" required>{{ $data->deskripsi }}</textarea>
-                </div>
-                <div class="flex justify-end gap-2">
-                    <button type="reset" class="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer">Reset</button>
-                    <button type="submit" class="rounded-md bg-green-600 px-4 py-2 text-sm text-white hover:bg-green-700 cursor-pointer">Simpan</button>
-                </div>
-            </form>
+<div class="container mx-auto mt-10 px-4">
+    <h2 class="text-2xl font-bold mb-4">Edit Pekerjaan</h2>
+
+    <form action="{{ route('pekerjaan.update') }}" method="POST" class="max-w-lg">
+        @csrf
+        <input type="hidden" name="id" value="{{ $data->id }}">
+        <div class="mb-5">
+            <label for="nama" class="block mb-2 text-sm font-medium text-gray-900">Nama Pekerjaan</label>
+            <input type="text" id="nama" name="nama" value="{{ $data->nama }}" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" required>
         </div>
-    </section>
+        <div class="mb-5">
+            <label for="deskripsi" class="block mb-2 text-sm font-medium text-gray-900">Deskripsi</label>
+            <textarea id="deskripsi" name="deskripsi" rows="4" class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500" required>{{ $data->deskripsi }}</textarea>
+        </div>
+        <button type="submit" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center">Update</button>
+        <a href="{{ route('pekerjaan.index') }}" class="text-gray-900 bg-white border border-gray-300 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 ml-2">Batal</a>
+    </form>
+</div>
 @endsection
